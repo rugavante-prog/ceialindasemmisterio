@@ -349,7 +349,7 @@ window.redirectWithParams=redirectWithParams;
 
 <script>
 var CHECKOUT={completo:"",basico:""};
-var SW="1080",SH="1527",ZP=1;
+var TH="Toque no tipo de prato 👇",SW="1080",SH="1527",ZP=1;
 (function(){
 var VALOR={completo:37,basico:19.9};
 /* Carrossel: [emoji, categoria, subtítulo, [[nº da imagem, título, detalhe], ...]] */
@@ -360,7 +360,7 @@ var K=[["🍚", "Arroz — o arroz de sempre com cara de festa", "", ["Arroz em 
 var B=[["Mesa Posta de Natal", "de R$47 por GRÁTIS", 1, "Como arrumar a mesa inteira com o que você já tem em casa."], ["Petiscos de Natal Montados", "de R$37 por GRÁTIS", 2, "20 petiscos com montagem bonita pra servir antes da ceia."], ["Mesa de Sobremesas Linda", "de R$37 por GRÁTIS", 3, "20 jeitos de montar a mesa de doces."], ["Decorações de Ano Novo", "de R$27 por GRÁTIS", 4, "20 pratos decorados pro Réveillon."]];
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-var h='<p class="tabhint">Toque no tipo de Natal 👇</p><div class="tabs" role="tablist">';G.forEach(function(g,gi){h+='<button type="button" class="tab'+(gi?'':' on')+'" data-t="'+gi+'" role="tab">'+g[0]+' '+e(g[1])+'</button>'});h+='</div>';
+var h='<p class="tabhint">'+TH+'</p><div class="tabs" role="tablist">';G.forEach(function(g,gi){h+='<button type="button" class="tab'+(gi?'':' on')+'" data-t="'+gi+'" role="tab">'+g[0]+' '+e(g[1])+'</button>'});h+='</div>';
 G.forEach(function(g,gi){h+='<div class="group" data-g="'+gi+'"'+(gi?' hidden':'')+'><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="'+SW+'" height="'+SH+'" alt="'+e(m[1])+'" loading="lazy" decoding="async" data-z="'+n+'"><span class="zoom">🔍 Toque para ampliar</span><p>'+e(m[1])+'</p>'+(m[2]?'<p class="d">'+e(m[2])+'</p>':'')+'</div>'});h+='</div><div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Próximo">›</button></div></div>'});
 document.getElementById("groups").innerHTML=h;
 document.getElementById("groups").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;if(b.dataset.t!=null){var t=b.dataset.t;document.querySelectorAll("#groups .tab").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll("#groups .group").forEach(function(x){x.hidden=x.dataset.g!==t;if(!x.hidden){var c=x.querySelector(".car");c.scrollLeft=0}});b.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});return}var c=document.getElementById(b.dataset.c),s=c.firstElementChild,d=+b.dataset.d;if(!s)return;var max=c.scrollWidth-c.clientWidth,step=s.offsetWidth+16;if(d>0&&c.scrollLeft>=max-4){c.scrollTo({left:0,behavior:"smooth"});return}if(d<0&&c.scrollLeft<=4){c.scrollTo({left:max,behavior:"smooth"});return}c.scrollTo({left:Math.max(0,Math.min(max,c.scrollLeft+step*d)),behavior:"smooth"})});
